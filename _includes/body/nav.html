@@ -1,5 +1,10 @@
 <span class="sr-only">{{ site.data.strings.navigation | default:"Navigation" }}{{ site.data.strings.colon | default:":" }}</span>
 <ul>
+  <li>
+    <a id="_navigation" href="https://po9357.github.io/polog/" class="sidebar-nav-item external" target="_blank" rel="noopener noreferrer">
+      AI 브리핑 (polog)
+    </a>
+  </li>
   {% assign pages = site.pages | where: "menu", true %}
   {% assign documents = site.documents | where: "menu", true %}
   {% assign nodes = pages | concat: documents | sort: "order" %}
@@ -7,7 +12,6 @@
     {% unless node.redirect_to %}
       <li>
         <a
-          {% if forloop.first %}id="_navigation"{% endif %}
           href="{{ node.url | relative_url }}"
           class="sidebar-nav-item{% if page.url contains node.url %} active{% endif %}"
           {% if path.rel %}rel="{{ node.rel }}"{% endif %}

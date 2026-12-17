@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://po9357.github.io/sitemap.xml
+Sitemap: https://po9357.github.io/polog/sitemap-index.xml
