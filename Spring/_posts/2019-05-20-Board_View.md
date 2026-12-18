@@ -2,7 +2,7 @@
 layout: post
 title: <p>[Spring] 스프링 게시판 만들기 - 상세보기(조회수)</p>
 description: >
-  게시판 목록을 출력하는 방법까지 알아보았다. 이제 글작성 기능을 구현하는 방법에 대해 알아본다.
+  게시판 목록을 출력하는 방법까지 알아보았다. 이제 글 상세보기와 조회수 증가 기능을 구현하는 방법에 대해 알아본다.
 image: /assets/img/programming.jpg
 tags: [Spring, Spring MVC, JSP]
 comments: true
@@ -23,7 +23,7 @@ comments: true
 ~~~html
 <tr>
   <td>${list.seq }</td>
-  <a href='detail?seq=${list.seq }'><td>${list.title }</td></a>
+  <td><a href='detail?seq=${list.seq }'>${list.title }</a></td>
   <td>${list.writer }</td>
   <td><fmt:formatDate value="${list.regdate }" pattern="yyyy.MM.dd"/> </td>
   <td>${list.cnt }</td>

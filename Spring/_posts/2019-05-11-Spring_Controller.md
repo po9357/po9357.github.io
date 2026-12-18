@@ -24,7 +24,7 @@ comments: true
  <img src="/assets/img/spring/controller3.png">
 
  MainController에서 클래스 이름 위에 **@Controller** 어노테이션을 추가한다.<br>
- 어노테이션을 입력한 뒤 cntl + shift + o 단축키를 이용하면 자동으로 스프링 프레임워크에서 필요한 부분을 임포트한다.
+ 어노테이션을 입력한 뒤 Ctrl + Shift + O 단축키를 이용하면 자동으로 스프링 프레임워크에서 필요한 부분을 임포트한다.
 
  <img src="/assets/img/spring/controller2.png">
 

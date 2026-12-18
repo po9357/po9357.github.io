@@ -32,7 +32,7 @@ comments: true
  우리가 이전에 root-context.xml에 MyBatis 연동을 위한 설정을 할때 수정했던 내용이다.<br>
  위 내용을 보면 맨 아래 부분에 **name="mapperLocations"**라 작성된 부분에 클래스 패스로 **/mapper/*Mapper.xml**을 작성해 놓았다. <br>
  이 뜻은 /mapper 안에 있는 *Mapper.xml(뒷 부분이 Mapper.xml로 끝나는 파일)에 대해 매퍼로 지정한다는 의미다.<br>
- 따라서 우리가 생성한 BoardMapepr.xml역시 매퍼로 지정된다.
+ 따라서 우리가 생성한 BoardMapper.xml역시 매퍼로 지정된다.
 
 ~~~xml
 <!-- 전체 내용 조회 -->
@@ -168,6 +168,8 @@ test.jsp를 위와 같이 작성한 뒤 Oracle에 더미데이터를 몇개 추�
 
 위와 같이 간단히 더미데이터 2개를 추가했다. <br>
 이제 프로젝트를 실행시키고 "루트/test"경로로 접속을 한다.
+
+> **참고:** `test.jsp` 파일은 `WEB-INF` 폴더 아래에 있어 브라우저에서 직접 접근할 수 없다. 따라서 `test.jsp` 파일을 직접 `Run on Server`로 실행하면 404 에러가 뜬다. 반드시 **프로젝트 자체를 실행**한 뒤 `localhost:포트번호/컨텍스트루트/test` 경로로 접속해야 한다.
 
 <img src="/assets/img/spring/dbTest.png">
 

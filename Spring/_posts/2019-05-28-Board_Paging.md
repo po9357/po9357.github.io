@@ -107,10 +107,10 @@ public class PagingVO {
 	public void setEnd(int end) {
 		this.end = end;
 	}	
-	public int setCntPage() {
+	public int getCntPage() {
 		return cntPage;
 	}
-	public void getCntPage(int cntPage) {
+	public void setCntPage(int cntPage) {
 		this.cntPage = cntPage;
 	}
 	@Override
@@ -149,6 +149,11 @@ public class PagingVO {
 **BoardMapper.xml**에 위 sql문을 작성해준다. <br>
 **Rownum**을 이용해 페이징 처리를 진행한다.
 
+> **참고:**
+> - **최신순 정렬:** Oracle에서 `ROWNUM`은 `ORDER BY`보다 먼저 번호가 매겨진다. 따라서 위처럼 가장 안쪽 서브쿼리에서 `ORDER BY SEQ DESC`로 먼저 정렬한 뒤 `ROWNUM`을 붙이고, 바깥에서 `BETWEEN`으로 잘라야 전체 글 기준 최신순으로 나온다.
+> - **resultType:** `PagingVO`는 `#{start}`, `#{end}` 값을 넘기는 입력 파라미터이고, 조회 결과 한 행을 담는 타입은 **BoardVO**가 맞다.
+> - **DAO 파일이 없는 이유:** 본 시리즈에서는 별도의 DAO 클래스를 두지 않고 MyBatis의 **Mapper 인터페이스**(BoardMapper)를 서비스에서 바로 주입받아 사용하는 방식을 쓴다.
+
 ~~~java
 // 게시물 총 갯수
 public int countBoard();
@@ -172,6 +177,21 @@ public List<BoardVO> selectBoard(PagingVO vo) {
 ~~~
 
 **BoardServiceImpl**에 위 메소드들을 추가한다.
+
+이번 포스팅에서 다루는 주요 파일 위치는 아래와 같으니 패키지 구성이 헷갈린다면 참고하자.
+
+~~~text
+src/main/java/com/my/spring
+├── controller/MainController.java
+├── domain/BoardVO.java
+├── mapper/BoardMapper.java
+├── service/
+│   ├── BoardService.java
+│   └── BoardServiceImpl.java
+└── (생성한 유틸 패키지)/PagingVO.java
+src/main/resources/mapper/BoardMapper.xml
+src/main/webapp/WEB-INF/views/board/boardPaging.jsp
+~~~
 
 ~~~java
 @GetMapping("boardList")
@@ -227,7 +247,7 @@ public String boardList(PagingVO vo, Model model
 <script>
 	function selChange() {
 		var sel = document.getElementById('cntPerPage').value;
-		location.href="boardList?nowPage=${paging.nowPage}&cntPerPage="+sel;
+		location.href="boardList?nowPage=1&cntPerPage="+sel;
 	}
 </script>
 <body>
